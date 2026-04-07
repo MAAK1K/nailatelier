@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="slides-format" content="viewport">
+    <title>Nail Atelier — Digital Marketing Proposal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @theme {
+            --color-bg: #0d0a0f;
+            --color-bg-deep: #06040a;
+            --color-surface: #1a1220;
+            --color-text: #f5f0f8;
+            --color-text-secondary: #c9b8d8;
+            --color-text-muted: #9177a8;
+            --color-accent-1: #e8a0c8;
+            --color-accent-2: #c87ab8;
+            --color-accent-3: #f0c0d8;
+            --color-gold: #d4a855;
+            --color-glass-bg: rgba(255,255,255,0.05);
+            --color-glass-border: rgba(232,160,200,0.12);
+            --color-vignette: rgba(0,0,0,0.5);
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+    </style>
+
+    <style>
+        :root { --color-bg: #0d0a0f; --color-text: #f5f0f8; --glow-color-rgb: 232,160,200; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { background: var(--color-bg); margin: 0; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--color-text); overflow: hidden; height: 100vh; width: 100vw; }
+        .deck { width: 100vw; height: 100vh; position: relative; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--color-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform: scale(0.95); transition: opacity 0.7s ease, transform 0.7s ease; pointer-events: none; overflow: hidden; }
+        .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+        .slide > .content { position: relative; z-index: 2; width: 100%; max-width: 1100px; padding: clamp(1.5rem, 4vw, 4rem); }
+        .nav-controls { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; z-index: 100; background: rgba(13,10,15,0.7); backdrop-filter: blur(14px); padding: 10px 24px; border-radius: 40px; border: 1px solid rgba(232,160,200,0.18); }
+        .nav-btn { width: 38px; height: 38px; border: none; background: rgba(232,160,200,0.08); color: #e8a0c8; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+        .nav-btn:hover { background: rgba(232,160,200,0.18); }
+        .slide-dots { display: flex; gap: 8px; }
+        .slide-dots .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(232,160,200,0.2); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+        .slide-dots .dot.active { background: #e8a0c8; transform: scale(1.3); }
+        .slide-counter { font-size: 0.78rem; color: #9177a8; min-width: 40px; text-align: center; font-family: 'DM Sans', sans-serif; }
+        .reveal { opacity: 0; transform: translateY(20px); }
+
+        @keyframes float-slow { 0%{transform:translate(0,0) scale(1);} 25%{transform:translate(60px,-50px) scale(1.12);} 50%{transform:translate(-40px,40px) scale(0.9);} 75%{transform:translate(50px,20px) scale(1.08);} 100%{transform:translate(0,0) scale(1);} }
+        @keyframes float-drift { 0%{transform:translate(0,0) scale(1) rotate(0deg);} 33%{transform:translate(-50px,-60px) scale(1.15) rotate(3deg);} 66%{transform:translate(40px,30px) scale(0.88) rotate(-2deg);} 100%{transform:translate(0,0) scale(1) rotate(0deg);} }
+        @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-15px);} }
+        @keyframes glow-pulse { 0%,100%{text-shadow:0 0 20px rgba(232,160,200,0.5),0 0 40px rgba(232,160,200,0.2);} 50%{text-shadow:0 0 30px rgba(232,160,200,0.8),0 0 60px rgba(232,160,200,0.3);} }
+        @keyframes shimmer { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+
+        .gradient-mesh { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+        .blob { position:absolute; border-radius:50%; filter:blur(80px); animation:float-slow 10s ease-in-out infinite; }
+        .blob:nth-child(2){animation:float-drift 14s ease-in-out infinite;}
+        .blob:nth-child(3){animation:float-slow 18s ease-in-out infinite reverse;}
+        .blob:nth-child(4){animation:float-drift 22s ease-in-out infinite reverse;}
+
+        .slide::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); background-repeat:repeat; background-size:256px; opacity:0.03; mix-blend-mode:overlay; }
+        .slide::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.5) 100%); }
+
+        .text-glow { text-shadow:0 0 20px rgba(232,160,200,0.5),0 0 40px rgba(232,160,200,0.2); }
+        .stat-glow { text-shadow:0 0 30px rgba(232,160,200,0.6),0 0 60px rgba(232,160,200,0.25); animation:glow-pulse 3s ease-in-out infinite; }
+        .gold-glow { text-shadow:0 0 20px rgba(212,168,85,0.5); }
+
+        .glass-card { background:rgba(255,255,255,0.05); backdrop-filter:blur(12px); border:1px solid rgba(232,160,200,0.12); border-radius:14px; padding:1.5rem 1.75rem; transition:transform 0.3s ease, box-shadow 0.3s ease; }
+        .glass-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(232,160,200,0.12); }
+
+        .gradient-text { background:linear-gradient(135deg, #e8a0c8, #f0c0d8, #c87ab8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+        .bar-fill { height:100%; border-radius:4px; background:linear-gradient(90deg, #c87ab8, #e8a0c8); width:0%; transition:width 0.8s ease; }
+        .bar-track { background:rgba(232,160,200,0.1); border-radius:6px; height:10px; overflow:hidden; }
+
+        .accent-border { border-left:3px solid #e8a0c8; }
+        .gold-border { border-left:3px solid #d4a855; }
+
+        .phase-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(232,160,200,0.12); border:1px solid rgba(232,160,200,0.2); border-radius:20px; padding:4px 12px; font-size:0.72rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#e8a0c8; }
+
+        .timeline-line { position:absolute; left:18px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom, #c87ab8, #e8a0c8, rgba(232,160,200,0.1)); }
+        .timeline-dot { width:14px; height:14px; border-radius:50%; background:#e8a0c8; box-shadow:0 0 10px rgba(232,160,200,0.6); flex-shrink:0; }
+
+        .kpi-row { display:flex; align-items:center; gap:1rem; padding:0.7rem 1rem; background:rgba(255,255,255,0.04); border-radius:10px; border:1px solid rgba(232,160,200,0.08); }
+
+        .package-tag { background:linear-gradient(135deg,rgba(200,122,184,0.18),rgba(232,160,200,0.08)); border:1px solid rgba(232,160,200,0.18); border-radius:8px; padding:4px 10px; font-size:0.75rem; font-weight:600; color:#e8a0c8; }
+
+        @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:0.01ms!important; transition-duration:0.2s!important; } }
+    </style>
+</head>
+<body>
+
+<div class="mouse-spotlight" style="position:fixed;inset:0;z-index:99;pointer-events:none;"></div>
+
+<div class="deck">
+
+    <!-- SLIDE 1: TITLE -->
+    <div class="slide slide-1 active" data-slide="1">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:520px;height:520px;top:-120px;right:-100px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.18;"></div>
+            <div class="blob" style="width:350px;height:350px;bottom:-80px;left:-60px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.14;"></div>
+            <div class="blob" style="width:200px;height:200px;top:40%;left:10%;background:radial-gradient(circle,#d4a855,transparent);opacity:0.09;"></div>
+            <div class="blob" style="width:280px;height:280px;bottom:10%;right:15%;background:radial-gradient(circle,#f0c0d8,transparent);opacity:0.10;"></div>
+        </div>
+        <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="content text-center">
+            <div style="font-size:4.5rem;margin-bottom:1rem;animation:float 3s ease-in-out infinite;" class="reveal">💅</div>
+            <div class="phase-badge mb-4 reveal" style="margin:0 auto 1rem;">Digital Marketing Proposal</div>
+            <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:900;line-height:1.1;margin-bottom:1rem;" class="gradient-text reveal">Nail Atelier</h1>
+            <p style="font-size:clamp(0.9rem,1.5vw,1.3rem);letter-spacing:0.35em;text-transform:uppercase;color:#9177a8;font-weight:400;margin-bottom:1.5rem;" class="reveal">Jumeirah · Dubai · UAE</p>
+            <p style="font-size:1rem;color:#c9b8d8;max-width:480px;margin:0 auto;line-height:1.6;" class="reveal">A 6-month integrated strategy to transform your Instagram presence into a lead generation machine and establish Nail Atelier as Jumeirah's #1 premium nail destination.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: BUSINESS OVERVIEW -->
+    <div class="slide slide-2" data-slide="2">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:380px;height:380px;top:-80px;right:-60px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.09;"></div>
+            <div class="blob" style="width:250px;height:250px;bottom:-60px;left:-40px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Business Profile</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;margin-bottom:1.5rem;" class="reveal">About <span class="gradient-text">Nail Atelier</span></h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+                <div class="glass-card reveal">
+                    <div style="font-size:1.8rem;margin-bottom:0.5rem;">📍</div>
+                    <div style="font-weight:700;font-size:1rem;color:#e8a0c8;margin-bottom:0.3rem;">Premium Location</div>
+                    <div style="font-size:0.9rem;color:#c9b8d8;line-height:1.5;">Jumeirah — Dubai's high-income residential and commercial district with strong foot traffic from residents, tourists & expats.</div>
+                </div>
+                <div class="glass-card reveal">
+                    <div style="font-size:1.8rem;margin-bottom:0.5rem;">💎</div>
+                    <div style="font-weight:700;font-size:1rem;color:#e8a0c8;margin-bottom:0.3rem;">Service Model</div>
+                    <div style="font-size:0.9rem;color:#c9b8d8;line-height:1.5;">Appointment-based + walk-in. Offering nails, extensions, waxing, facials, eyelash, massage & bridal packages.</div>
+                </div>
+                <div class="glass-card reveal">
+                    <div style="font-size:1.8rem;margin-bottom:0.5rem;">📱</div>
+                    <div style="font-weight:700;font-size:1rem;color:#e8a0c8;margin-bottom:0.3rem;">Current Status</div>
+                    <div style="font-size:0.9rem;color:#c9b8d8;line-height:1.5;">Existing Instagram presence with a decent following. Established clientele but untapped digital growth potential.</div>
+                </div>
+                <div class="glass-card reveal">
+                    <div style="font-size:1.8rem;margin-bottom:0.5rem;">🎯</div>
+                    <div style="font-weight:700;font-size:1rem;color:#e8a0c8;margin-bottom:0.3rem;">Target Market</div>
+                    <div style="font-size:0.9rem;color:#c9b8d8;line-height:1.5;">Women aged 18–45 in Dubai — professionals, expats, families, fashion-conscious individuals & bridal clients.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: MARKET OPPORTUNITY -->
+    <div class="slide slide-3" data-slide="3">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-100px;left:-80px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.10;"></div>
+            <div class="blob" style="width:280px;height:280px;bottom:-60px;right:-50px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.08;"></div>
+        </div>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Market Opportunity</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;margin-bottom:1.5rem;" class="reveal">Why Now Is the <span class="gradient-text">Perfect Time</span></h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;">
+                <div class="glass-card reveal" style="text-align:center;">
+                    <div style="font-size:2.2rem;font-weight:900;color:#e8a0c8;" class="stat-glow">$17.6B</div>
+                    <div style="font-size:0.78rem;color:#9177a8;text-transform:uppercase;letter-spacing:0.08em;margin-top:0.3rem;">Global Nail Care Market</div>
+                </div>
+                <div class="glass-card reveal" style="text-align:center;">
+                    <div style="font-size:2.2rem;font-weight:900;color:#d4a855;" class="gold-glow">Jumeirah</div>
+                    <div style="font-size:0.78rem;color:#9177a8;text-transform:uppercase;letter-spacing:0.08em;margin-top:0.3rem;">Premium High-Income Area</div>
+                </div>
+                <div class="glass-card reveal" style="text-align:center;">
+                    <div style="font-size:2.2rem;font-weight:900;color:#e8a0c8;" class="stat-glow">90%+</div>
+                    <div style="font-size:0.78rem;color:#9177a8;text-transform:uppercase;letter-spacing:0.08em;margin-top:0.3rem;">Bookings Start Online</div>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div class="accent-border pl-4 reveal">
+                    <div style="font-weight:700;color:#e8a0c8;font-size:0.95rem;margin-bottom:0.3rem;">📈 Growth Opportunities</div>
+                    <ul style="font-size:0.85rem;color:#c9b8d8;line-height:1.8;list-style:none;padding:0;margin:0;">
+                        <li>→ Instagram followers can grow 5–10x from current base</li>
+                        <li>→ Google Business not yet fully optimised</li>
+                        <li>→ No structured performance ad campaigns running</li>
+                        <li>→ TikTok presence missing — growing nail platform</li>
+                    </ul>
+                </div>
+                <div class="gold-border pl-4 reveal">
+                    <div style="font-weight:700;color:#d4a855;font-size:0.95rem;margin-bottom:0.3rem;">🏆 Competitive Advantages</div>
+                    <ul style="font-size:0.85rem;color:#c9b8d8;line-height:1.8;list-style:none;padding:0;margin:0;">
+                        <li>→ Established Jumeirah location (premium real estate)</li>
+                        <li>→ Existing loyal customer base to build upon</li>
+                        <li>→ Expert technicians with international training</li>
+                        <li>→ Nail art is inherently Instagram-native content</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: STRATEGY OVERVIEW -->
+    <div class="slide slide-4" data-slide="4">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-100px;right:-80px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.10;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-60px;left:-40px;background:radial-gradient(circle,#d4a855,transparent);opacity:0.07;"></div>
+        </div>
+        <canvas class="particle-canvas-ambient" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Strategy Overview</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;margin-bottom:0.5rem;" class="reveal">5 Pillars of <span class="gradient-text">Digital Growth</span></h2>
+            <p style="font-size:0.9rem;color:#9177a8;margin-bottom:1.2rem;" class="reveal">A fully integrated 6-month marketing ecosystem</p>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.9rem;">
+                <div class="glass-card reveal" style="text-align:center;padding:1.1rem 0.8rem;">
+                    <div style="font-size:1.6rem;margin-bottom:0.5rem;">📸</div>
+                    <div style="font-weight:700;font-size:0.82rem;color:#e8a0c8;margin-bottom:0.3rem;">Instagram</div>
+                    <div style="font-size:0.74rem;color:#9177a8;line-height:1.4;">Content strategy & Reels growth engine</div>
+                </div>
+                <div class="glass-card reveal" style="text-align:center;padding:1.1rem 0.8rem;">
+                    <div style="font-size:1.6rem;margin-bottom:0.5rem;">🔍</div>
+                    <div style="font-weight:700;font-size:0.82rem;color:#e8a0c8;margin-bottom:0.3rem;">Google SEO</div>
+                    <div style="font-size:0.74rem;color:#9177a8;line-height:1.4;">Local search & Business Profile dominance</div>
+                </div>
+                <div class="glass-card reveal" style="text-align:center;padding:1.1rem 0.8rem;">
+                    <div style="font-size:1.6rem;margin-bottom:0.5rem;">🎯</div>
+                    <div style="font-weight:700;font-size:0.82rem;color:#e8a0c8;margin-bottom:0.3rem;">Paid Ads</div>
+                    <div style="font-size:0.74rem;color:#9177a8;line-height:1.4;">Google + Meta performance campaigns</div>
+                </div>
+                <div class="glass-card reveal" style="text-align:center;padding:1.1rem 0.8rem;">
+                    <div style="font-size:1.6rem;margin-bottom:0.5rem;">🎵</div>
+                    <div style="font-weight:700;font-size:0.82rem;color:#e8a0c8;margin-bottom:0.3rem;">TikTok</div>
+                    <div style="font-size:0.74rem;color:#9177a8;line-height:1.4;">Secondary platform & viral content</div>
+                </div>
+                <div class="glass-card reveal" style="text-align:center;padding:1.1rem 0.8rem;">
+                    <div style="font-size:1.6rem;margin-bottom:0.5rem;">💌</div>
+                    <div style="font-weight:700;font-size:0.82rem;color:#e8a0c8;margin-bottom:0.3rem;">Retention</div>
+                    <div style="font-size:0.74rem;color:#9177a8;line-height:1.4;">WhatsApp, loyalty & referral programs</div>
+                </div>
+            </div>
+            <div style="margin-top:1.2rem;" class="reveal">
+                <div class="kpi-row">
+                    <div style="font-size:1.2rem;">✨</div>
+                    <div style="font-size:0.88rem;color:#c9b8d8;flex:1;"><strong style="color:#e8a0c8;">Key Promise:</strong> Transform your existing Instagram into a lead generation machine while building a sustainable, data-driven business growth ecosystem.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: INSTAGRAM STRATEGY -->
+    <div class="slide slide-5" data-slide="5">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:380px;height:380px;top:-80px;right:-70px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.09;"></div>
+            <div class="blob" style="width:240px;height:240px;bottom:-50px;left:-40px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Pillar 1</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;margin-bottom:1.2rem;" class="reveal">Instagram <span class="gradient-text">Content Strategy</span></h2>
+            <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:1.4rem;">
+                <div>
+                    <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.7rem;" class="reveal">Weekly Content Plan</div>
+                    <div style="display:flex;flex-direction:column;gap:0.55rem;">
+                        <div class="kpi-row reveal">
+                            <div style="font-size:1.1rem;">🎬</div>
+                            <div style="flex:1;">
+                                <div style="font-size:0.85rem;font-weight:600;color:#e8a0c8;">4 Instagram Reels / week</div>
+                                <div style="font-size:0.75rem;color:#9177a8;">Transformation videos, trending audio, nail art showcases</div>
+                            </div>
+                            <div class="package-tag">Priority</div>
+                        </div>
+                        <div class="kpi-row reveal">
+                            <div style="font-size:1.1rem;">🖼️</div>
+                            <div style="flex:1;">
+                                <div style="font-size:0.85rem;font-weight:600;color:#e8a0c8;">3 Feed Posts / week</div>
+                                <div style="font-size:0.75rem;color:#9177a8;">Before/afters, client testimonials, carousels</div>
+                            </div>
+                        </div>
+                        <div class="kpi-row reveal">
+                            <div style="font-size:1.1rem;">📖</div>
+                            <div style="flex:1;">
+                                <div style="font-size:0.85rem;font-weight:600;color:#e8a0c8;">Daily Stories</div>
+                                <div style="font-size:0.75rem;color:#9177a8;">Polls, behind-the-scenes, promos, booking CTAs</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin:1rem 0 0.7rem;" class="reveal">5 Content Pillars</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;" class="reveal">
+                        <div style="font-size:0.78rem;color:#c9b8d8;padding:0.4rem 0.6rem;background:rgba(232,160,200,0.06);border-radius:6px;">💅 Nail Art Showcase</div>
+                        <div style="font-size:0.78rem;color:#c9b8d8;padding:0.4rem 0.6rem;background:rgba(232,160,200,0.06);border-radius:6px;">⭐ Client Testimonials</div>
+                        <div style="font-size:0.78rem;color:#c9b8d8;padding:0.4rem 0.6rem;background:rgba(232,160,200,0.06);border-radius:6px;">📚 Educational Tips</div>
+                        <div style="font-size:0.78rem;color:#c9b8d8;padding:0.4rem 0.6rem;background:rgba(232,160,200,0.06);border-radius:6px;">🎬 Behind the Scenes</div>
+                        <div style="font-size:0.78rem;color:#c9b8d8;padding:0.4rem 0.6rem;background:rgba(232,160,200,0.06);border-radius:6px;grid-column:span 2;">🏷️ Promotions & Seasonal Offers</div>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.7rem;" class="reveal">Growth KPI Targets</div>
+                    <div style="display:flex;flex-direction:column;gap:0.7rem;" class="reveal">
+                        <div>
+                            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#c9b8d8;margin-bottom:4px;"><span>Month 1: Followers</span><span style="color:#e8a0c8;">+500</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="25"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#c9b8d8;margin-bottom:4px;"><span>Month 3: Followers</span><span style="color:#e8a0c8;">2,000+</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="50"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#c9b8d8;margin-bottom:4px;"><span>Month 6: Followers</span><span style="color:#e8a0c8;">5,000+</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#c9b8d8;margin-bottom:4px;"><span>Engagement Rate (target)</span><span style="color:#e8a0c8;">4–6%</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="65"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#c9b8d8;margin-bottom:4px;"><span>Monthly Inquiries via DM</span><span style="color:#e8a0c8;">50+</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="70"></div></div>
+                        </div>
+                    </div>
+                    <div style="margin-top:1rem;" class="reveal">
+                        <div class="glass-card" style="padding:0.8rem 1rem;background:rgba(212,168,85,0.06);border-color:rgba(212,168,85,0.15);">
+                            <div style="font-size:0.8rem;color:#d4a855;font-weight:600;margin-bottom:0.2rem;">⚡ Why Reels Win</div>
+                            <div style="font-size:0.75rem;color:#c9b8d8;line-height:1.5;">Reels receive 3x more reach than regular posts on Instagram's algorithm. Nail art transformation content averages 22% engagement rate.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: GOOGLE & LOCAL SEO -->
+    <div class="slide slide-6" data-slide="6">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:360px;height:360px;top:-70px;left:-60px;background:radial-gradient(circle,#d4a855,transparent);opacity:0.09;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-60px;right:-50px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.08;"></div>
+        </div>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Pillar 2</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;margin-bottom:1.2rem;" class="reveal">Google Business <span class="gradient-text">Domination</span></h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;">
+                <div>
+                    <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.7rem;" class="reveal">Profile Optimization Checklist</div>
+                    <div style="display:flex;flex-direction:column;gap:0.5rem;" class="reveal">
+                        <div class="kpi-row" style="gap:0.6rem;">
+                            <div style="color:#22c55e;font-size:1rem;">✓</div>
+                            <div style="font-size:0.84rem;color:#c9b8d8;">Complete service categories (Nails, Manicure, Extensions)</div>
+                        </div>
+                        <div class="kpi-row" style="gap:0.6rem;">
+                            <div style="color:#22c55e;font-size:1rem;">✓</div>
+                            <div style="font-size:0.84rem;color:#c9b8d8;">150-word SEO keyword description</div>
+                        </div>
+                        <div class="kpi-row" style="gap:0.6rem;">
+                            <div style="color:#22c55e;font-size:1rem;">✓</div>
+                            <div style="font-size:0.84rem;color:#c9b8d8;">Appointment booking button — direct WhatsApp link</div>
+                        </div>
+                        <div class="kpi-row" style="gap:0.6rem;">
+                            <div style="color:#22c55e;font-size:1rem;">✓</div>
+                            <div style="font-size:0.84rem;color:#c9b8d8;">High-quality photo gallery (salon + nail art)</div>
+                        </div>
+                        <div class="kpi-row" style="gap:0.6rem;">
+                            <div style="color:#22c55e;font-size:1rem;">✓</div>
+                            <div style="font-size:0.84rem;color:#c9b8d8;">Weekly Google Posts about services & offers</div>
+                        </div>
+                        <div class="kpi-row" style="gap:0.6rem;">
+                            <div style="color:#22c55e;font-size:1rem;">✓</div>
+                            <div style="font-size:0.84rem;color:#c9b8d8;">Respond to all Q&A within 2 hours</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.7rem;" class="reveal">Review Strategy & Targets</div>
+                    <div style="display:flex;flex-direction:column;gap:0.7rem;" class="reveal">
+                        <div>
+                            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#c9b8d8;margin-bottom:4px;"><span>Month 1: Google Reviews</span><span style="color:#d4a855;">20 reviews</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="25" style="background:linear-gradient(90deg,#b8860b,#d4a855);"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#c9b8d8;margin-bottom:4px;"><span>Month 3: Google Reviews</span><span style="color:#d4a855;">50 reviews</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="55" style="background:linear-gradient(90deg,#b8860b,#d4a855);"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#c9b8d8;margin-bottom:4px;"><span>Month 6: Google Reviews</span><span style="color:#d4a855;">100+ reviews</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="85" style="background:linear-gradient(90deg,#b8860b,#d4a855);"></div></div>
+                        </div>
+                        <div style="margin-top:0.3rem;">
+                            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#c9b8d8;margin-bottom:4px;"><span>Average Rating Target</span><span style="color:#d4a855;">4.8★+</span></div>
+                        </div>
+                    </div>
+                    <div style="margin-top:0.8rem;" class="reveal">
+                        <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;">Target Search Keywords</div>
+                        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                            <span class="package-tag">Nail Salon Jumeirah</span>
+                            <span class="package-tag">Gel Nails Dubai</span>
+                            <span class="package-tag">Nail Extensions Near Me</span>
+                            <span class="package-tag">Manicure Jumeirah</span>
+                            <span class="package-tag">Bridal Nails Dubai</span>
+                        </div>
+                    </div>
+                    <div style="margin-top:0.8rem;" class="reveal">
+                        <div class="kpi-row" style="gap:0.6rem;background:rgba(212,168,85,0.06);border-color:rgba(212,168,85,0.12);">
+                            <div style="font-size:1rem;">🏆</div>
+                            <div style="font-size:0.78rem;color:#c9b8d8;"><strong style="color:#d4a855;">Expected by Month 6:</strong> Top 3 Google result for "nail salon Jumeirah" — 300+ monthly search impressions leading directly to profile visits.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: PAID ADS STRATEGY -->
+    <div class="slide slide-7" data-slide="7">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-90px;right:-70px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.10;"></div>
+            <div class="blob" style="width:250px;height:250px;bottom:-50px;left:-30px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Pillar 3</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;margin-bottom:1.2rem;" class="reveal">Performance Ads <span class="gradient-text">& ROI</span></h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;">
+                <div>
+                    <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.7rem;" class="reveal">Google Ads Campaigns</div>
+                    <div style="display:flex;flex-direction:column;gap:0.55rem;" class="reveal">
+                        <div class="glass-card" style="padding:0.8rem 1rem;">
+                            <div style="font-weight:700;font-size:0.84rem;color:#e8a0c8;margin-bottom:0.2rem;">🔎 Search Ads (40% budget)</div>
+                            <div style="font-size:0.76rem;color:#9177a8;line-height:1.4;">Capture high-intent customers — target: "nail salon Jumeirah", "gel nails Dubai", "nail extensions near me"</div>
+                        </div>
+                        <div class="glass-card" style="padding:0.8rem 1rem;">
+                            <div style="font-weight:700;font-size:0.84rem;color:#e8a0c8;margin-bottom:0.2rem;">📍 Local Services Ads (20%)</div>
+                            <div style="font-size:0.76rem;color:#9177a8;line-height:1.4;">Google Local with verified booking — respond to all leads within 30 minutes. Target: 4.8★ rating.</div>
+                        </div>
+                        <div class="glass-card" style="padding:0.8rem 1rem;">
+                            <div style="font-weight:700;font-size:0.84rem;color:#e8a0c8;margin-bottom:0.2rem;">🔄 Retargeting Ads (15%)</div>
+                            <div style="font-size:0.76rem;color:#9177a8;line-height:1.4;">Convert website & Google Business visitors — last 30 days audience. Expected 15% conversion rate.</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.7rem;" class="reveal">Meta (Facebook/Instagram) Ads</div>
+                    <div style="display:flex;flex-direction:column;gap:0.55rem;" class="reveal">
+                        <div class="glass-card" style="padding:0.8rem 1rem;">
+                            <div style="font-weight:700;font-size:0.84rem;color:#c87ab8;margin-bottom:0.2rem;">🌐 Brand Awareness (25%)</div>
+                            <div style="font-size:0.76rem;color:#9177a8;line-height:1.4;">Target women in Jumeirah, Downtown, JBR — income: upper-middle class+. Carousel nail design ads.</div>
+                        </div>
+                        <div class="glass-card" style="padding:0.8rem 1rem;">
+                            <div style="font-weight:700;font-size:0.84rem;color:#c87ab8;margin-bottom:0.2rem;">📋 Lead Gen Forms (15%)</div>
+                            <div style="font-size:0.76rem;color:#9177a8;line-height:1.4;">Direct appointment booking via Meta lead forms. Fields: name, phone, preferred service, date/time.</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:0.8rem;" class="reveal">
+                        <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;">Projected ROI (Month 1→3)</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;text-align:center;">
+                            <div class="glass-card" style="padding:0.6rem;">
+                                <div style="font-size:1.4rem;font-weight:900;color:#e8a0c8;">M1</div>
+                                <div style="font-size:0.68rem;color:#9177a8;margin-top:2px;">Foundation</div>
+                                <div style="font-size:0.76rem;color:#c9b8d8;margin-top:3px;">ROI 1.5x</div>
+                            </div>
+                            <div class="glass-card" style="padding:0.6rem;">
+                                <div style="font-size:1.4rem;font-weight:900;color:#e8a0c8;">M2</div>
+                                <div style="font-size:0.68rem;color:#9177a8;margin-top:2px;">Optimise</div>
+                                <div style="font-size:0.76rem;color:#c9b8d8;margin-top:3px;">ROI 2.5x</div>
+                            </div>
+                            <div class="glass-card" style="padding:0.6rem;">
+                                <div style="font-size:1.4rem;font-weight:900;color:#e8a0c8;">M3</div>
+                                <div style="font-size:0.68rem;color:#9177a8;margin-top:2px;">Scale</div>
+                                <div style="font-size:0.76rem;color:#c9b8d8;margin-top:3px;">ROI 4x+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: RETENTION & LOYALTY -->
+    <div class="slide slide-8" data-slide="8">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:380px;height:380px;top:-80px;left:-70px;background:radial-gradient(circle,#f0c0d8,transparent);opacity:0.09;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-50px;right:-40px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Pillars 4 & 5</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;margin-bottom:1.2rem;" class="reveal">Retention, Loyalty <span class="gradient-text">& WhatsApp</span></h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.1rem;">
+                <div class="glass-card reveal">
+                    <div style="font-size:1.5rem;margin-bottom:0.6rem;">💬</div>
+                    <div style="font-weight:700;font-size:0.92rem;color:#e8a0c8;margin-bottom:0.5rem;">WhatsApp Business</div>
+                    <ul style="font-size:0.79rem;color:#c9b8d8;line-height:1.7;list-style:none;padding:0;margin:0;">
+                        <li>→ Auto-reply within 1 hour</li>
+                        <li>→ Booking confirmation & reminders</li>
+                        <li>→ Post-service follow-up messages</li>
+                        <li>→ Appointment reminders 24h prior</li>
+                        <li>→ Direct booking link integration</li>
+                    </ul>
+                </div>
+                <div class="glass-card reveal">
+                    <div style="font-size:1.5rem;margin-bottom:0.6rem;">🏆</div>
+                    <div style="font-weight:700;font-size:0.92rem;color:#e8a0c8;margin-bottom:0.5rem;">Atelier Rewards</div>
+                    <ul style="font-size:0.79rem;color:#c9b8d8;line-height:1.7;list-style:none;padding:0;margin:0;">
+                        <li>→ 1 AED spent = 1 point (auto-enroll)</li>
+                        <li>→ 200 pts → 10% discount</li>
+                        <li>→ 500 pts → free service credit</li>
+                        <li>→ Birthday bonus: free 30-min service</li>
+                        <li>→ VIP tier: top spenders monthly</li>
+                    </ul>
+                </div>
+                <div class="glass-card reveal">
+                    <div style="font-size:1.5rem;margin-bottom:0.6rem;">🎁</div>
+                    <div style="font-weight:700;font-size:0.92rem;color:#e8a0c8;margin-bottom:0.5rem;">Referral Program</div>
+                    <ul style="font-size:0.79rem;color:#c9b8d8;line-height:1.7;list-style:none;padding:0;margin:0;">
+                        <li>→ Refer a friend → AED 50 credit</li>
+                        <li>→ New customer → 15% off 1st visit</li>
+                        <li>→ Referral cards + unique codes</li>
+                        <li>→ Instagram Stories promotion</li>
+                        <li>→ Target: 15 referral bookings/month by M3</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top:1.1rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;" class="reveal">
+                <div class="kpi-row">
+                    <div style="font-size:1rem;">📈</div>
+                    <div style="font-size:0.82rem;color:#c9b8d8;"><strong style="color:#e8a0c8;">Repeat Rate Goal:</strong> Convert 60% of first-time customers to repeat clients by Month 3. Nail maintenance cycle: every 2–3 weeks naturally drives repeat visits.</div>
+                </div>
+                <div class="kpi-row">
+                    <div style="font-size:1rem;">🎯</div>
+                    <div style="font-size:0.82rem;color:#c9b8d8;"><strong style="color:#e8a0c8;">TikTok Launch (Month 2):</strong> Repurpose Instagram Reels. Trending sounds + nail transformation content. Target: 500 followers within 60 days of launch.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: 6-MONTH ROADMAP -->
+    <div class="slide slide-9" data-slide="9">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-100px;right:-80px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.10;"></div>
+            <div class="blob" style="width:240px;height:240px;bottom:-60px;left:-40px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.07;"></div>
+        </div>
+        <canvas class="particle-canvas-ambient" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Implementation</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;margin-bottom:1.3rem;" class="reveal">6-Month <span class="gradient-text">Execution Roadmap</span></h2>
+            <div style="position:relative;padding-left:44px;">
+                <div class="timeline-line"></div>
+                <div style="display:flex;flex-direction:column;gap:0.8rem;">
+                    <div style="display:flex;align-items:flex-start;gap:1rem;" class="reveal">
+                        <div class="timeline-dot" style="margin-top:4px;background:#e8a0c8;"></div>
+                        <div style="flex:1;">
+                            <div style="display:flex;align-items:center;gap:0.7rem;margin-bottom:0.2rem;">
+                                <span style="font-weight:700;font-size:0.9rem;color:#e8a0c8;">Month 1 — Foundation & Launch</span>
+                                <span class="package-tag" style="font-size:0.68rem;">Week 1–4</span>
+                            </div>
+                            <div style="font-size:0.78rem;color:#9177a8;line-height:1.5;">Optimise Instagram + Google Business Profile · Launch Google & Meta awareness ads · Setup WhatsApp Business · Begin review collection from existing clients · Post first 12 Reels</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:1rem;" class="reveal">
+                        <div class="timeline-dot" style="margin-top:4px;background:#c87ab8;"></div>
+                        <div style="flex:1;">
+                            <div style="display:flex;align-items:center;gap:0.7rem;margin-bottom:0.2rem;">
+                                <span style="font-weight:700;font-size:0.9rem;color:#c87ab8;">Months 2–3 — Content Scale & Optimise</span>
+                                <span class="package-tag" style="font-size:0.68rem;">Week 5–12</span>
+                            </div>
+                            <div style="font-size:0.78rem;color:#9177a8;line-height:1.5;">Launch TikTok account · Scale Reels to 4/week · Launch Atelier Rewards & Referral Program · A/B test ad creatives · Target 2,000 IG followers · Introduce lead gen form ads</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:1rem;" class="reveal">
+                        <div class="timeline-dot" style="margin-top:4px;background:#d4a855;"></div>
+                        <div style="flex:1;">
+                            <div style="display:flex;align-items:center;gap:0.7rem;margin-bottom:0.2rem;">
+                                <span style="font-weight:700;font-size:0.9rem;color:#d4a855;">Months 4–5 — Seasonal Campaigns</span>
+                                <span class="package-tag" style="font-size:0.68rem;" style="border-color:rgba(212,168,85,0.2);color:#d4a855;">Week 13–20</span>
+                            </div>
+                            <div style="font-size:0.78rem;color:#9177a8;line-height:1.5;">Launch summer nail campaigns · Corporate group booking promotions · Micro-influencer collaborations in Jumeirah · Scale proven ad campaigns · Target 3,500 IG followers</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:1rem;" class="reveal">
+                        <div class="timeline-dot" style="margin-top:4px;background:#22c55e;"></div>
+                        <div style="flex:1;">
+                            <div style="display:flex;align-items:center;gap:0.7rem;margin-bottom:0.2rem;">
+                                <span style="font-weight:700;font-size:0.9rem;color:#22c55e;">Month 6 — Market Dominance</span>
+                                <span class="package-tag" style="font-size:0.68rem;border-color:rgba(34,197,94,0.2);color:#22c55e;">Week 21–26</span>
+                            </div>
+                            <div style="font-size:0.78rem;color:#9177a8;line-height:1.5;">Achieve 5,000+ IG followers · Top 3 Google ranking for "nail salon Jumeirah" · 100+ Google reviews at 4.8★ · Plan Year 2 expansion strategy · Active loyalty base established</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: SERVICE PACKAGES -->
+    <div class="slide slide-10" data-slide="10">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:360px;height:360px;top:-80px;right:-60px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.09;"></div>
+            <div class="blob" style="width:240px;height:240px;bottom:-50px;left:-30px;background:radial-gradient(circle,#d4a855,transparent);opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Service Packages</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;margin-bottom:0.4rem;" class="reveal">Highlight <span class="gradient-text">Packages</span> to Promote</h2>
+            <p style="font-size:0.85rem;color:#9177a8;margin-bottom:1rem;" class="reveal">18 curated packages — key packages recommended for marketing priority</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.9rem;">
+                <div class="glass-card reveal" style="padding:1rem 1.1rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;">
+                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#9177a8;">Package 5</span>
+                        <span style="font-weight:900;font-size:1.3rem;color:#e8a0c8;">230 AED</span>
+                    </div>
+                    <div style="font-weight:700;font-size:0.88rem;color:#f0c0d8;margin-bottom:0.3rem;">Best Entry Package</div>
+                    <div style="font-size:0.76rem;color:#9177a8;line-height:1.5;">Gel Manicure + Classic Pedicure + Eyebrow Threading + Upper Lip</div>
+                    <div style="margin-top:0.5rem;"><span class="package-tag" style="font-size:0.66rem;">High Volume</span></div>
+                </div>
+                <div class="glass-card reveal" style="padding:1rem 1.1rem;border-color:rgba(232,160,200,0.25);">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;">
+                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#9177a8;">Package 1</span>
+                        <span style="font-weight:900;font-size:1.3rem;color:#e8a0c8;">360 AED</span>
+                    </div>
+                    <div style="font-weight:700;font-size:0.88rem;color:#f0c0d8;margin-bottom:0.3rem;">⭐ Hero Package</div>
+                    <div style="font-size:0.76rem;color:#9177a8;line-height:1.5;">Acrylic Gel Refill + Classic Pedicure + Threading + Upper Lip + Blow Dry</div>
+                    <div style="margin-top:0.5rem;"><span class="package-tag" style="font-size:0.66rem;">Most Advertised</span></div>
+                </div>
+                <div class="glass-card reveal" style="padding:1rem 1.1rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;">
+                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#9177a8;">Package 2</span>
+                        <span style="font-weight:900;font-size:1.3rem;color:#e8a0c8;">500 AED</span>
+                    </div>
+                    <div style="font-weight:700;font-size:0.88rem;color:#f0c0d8;margin-bottom:0.3rem;">Premium Value</div>
+                    <div style="font-size:0.76rem;color:#9177a8;line-height:1.5;">Acrylic Gel Refill + Gel Pedicure + Threading + Blow Dry + Half Arm & Leg Waxing</div>
+                    <div style="margin-top:0.5rem;"><span class="package-tag" style="font-size:0.66rem;">Upsell Target</span></div>
+                </div>
+                <div class="glass-card reveal" style="padding:1rem 1.1rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;">
+                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#9177a8;">Package 16</span>
+                        <span style="font-weight:900;font-size:1.3rem;color:#d4a855;">370 AED</span>
+                    </div>
+                    <div style="font-weight:700;font-size:0.88rem;color:#f0c0d8;margin-bottom:0.3rem;">Facial + Nails Bundle</div>
+                    <div style="font-size:0.76rem;color:#9177a8;line-height:1.5;">Dermalogica Pro60 Facial + Classic Mani + Pedi + H.N.S Massage 15 mins</div>
+                    <div style="margin-top:0.5rem;"><span class="package-tag" style="font-size:0.66em;border-color:rgba(212,168,85,0.2);color:#d4a855;">Premium</span></div>
+                </div>
+                <div class="glass-card reveal" style="padding:1rem 1.1rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;">
+                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#9177a8;">Package 3</span>
+                        <span style="font-weight:900;font-size:1.3rem;color:#e8a0c8;">700 AED</span>
+                    </div>
+                    <div style="font-weight:700;font-size:0.88rem;color:#f0c0d8;margin-bottom:0.3rem;">Full Pamper Package</div>
+                    <div style="font-size:0.76rem;color:#9177a8;line-height:1.5;">Acrylic Gel Refill + Full Body Waxing + Threading + Blow Dry</div>
+                    <div style="margin-top:0.5rem;"><span class="package-tag" style="font-size:0.66em;">Top Revenue</span></div>
+                </div>
+                <div class="glass-card reveal" style="padding:1rem 1.1rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;">
+                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#9177a8;">Bridal</span>
+                        <span style="font-weight:900;font-size:1.3rem;color:#d4a855;">Custom</span>
+                    </div>
+                    <div style="font-weight:700;font-size:0.88rem;color:#f0c0d8;margin-bottom:0.3rem;">🌸 Bridal Package</div>
+                    <div style="font-size:0.76rem;color:#9177a8;line-height:1.5;">Extensions + Bridal Nail Art + Gel Pedicure + Facial + Eyelash Extension + Threading</div>
+                    <div style="margin-top:0.5rem;"><span class="package-tag" style="font-size:0.66em;border-color:rgba(212,168,85,0.2);color:#d4a855;">Seasonal Promo</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: KPI DASHBOARD -->
+    <div class="slide slide-11" data-slide="11">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-90px;right:-70px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.11;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-60px;left:-40px;background:radial-gradient(circle,#d4a855,transparent);opacity:0.08;"></div>
+        </div>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Performance KPIs</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;margin-bottom:1.2rem;" class="reveal">What We <span class="gradient-text">Measure & Track</span></h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.1rem;margin-bottom:1rem;">
+                <div class="glass-card reveal" style="padding:1rem 1.1rem;">
+                    <div style="font-size:1.2rem;margin-bottom:0.4rem;">📸</div>
+                    <div style="font-weight:700;font-size:0.84rem;color:#e8a0c8;margin-bottom:0.5rem;">Social Media KPIs</div>
+                    <div style="display:flex;flex-direction:column;gap:0.35rem;">
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">IG Followers M1</span><span style="color:#e8a0c8;font-weight:600;">+500</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">IG Followers M6</span><span style="color:#e8a0c8;font-weight:600;">5,000+</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Engagement Rate</span><span style="color:#e8a0c8;font-weight:600;">4–6%</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Reel Views avg.</span><span style="color:#e8a0c8;font-weight:600;">2,000+</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">DM Inquiries/mo</span><span style="color:#e8a0c8;font-weight:600;">50+</span></div>
+                    </div>
+                </div>
+                <div class="glass-card reveal" style="padding:1rem 1.1rem;">
+                    <div style="font-size:1.2rem;margin-bottom:0.4rem;">🔍</div>
+                    <div style="font-weight:700;font-size:0.84rem;color:#d4a855;margin-bottom:0.5rem;">Google KPIs</div>
+                    <div style="display:flex;flex-direction:column;gap:0.35rem;">
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Reviews M1</span><span style="color:#d4a855;font-weight:600;">20 reviews</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Reviews M6</span><span style="color:#d4a855;font-weight:600;">100+</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Avg. Star Rating</span><span style="color:#d4a855;font-weight:600;">4.8★+</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Monthly Impressions</span><span style="color:#d4a855;font-weight:600;">300+</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Direction Requests</span><span style="color:#d4a855;font-weight:600;">50+/mo</span></div>
+                    </div>
+                </div>
+                <div class="glass-card reveal" style="padding:1rem 1.1rem;">
+                    <div style="font-size:1.2rem;margin-bottom:0.4rem;">💰</div>
+                    <div style="font-weight:700;font-size:0.84rem;color:#22c55e;margin-bottom:0.5rem;">Booking & Revenue KPIs</div>
+                    <div style="display:flex;flex-direction:column;gap:0.35rem;">
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Organic Bookings M1</span><span style="color:#22c55e;font-weight:600;">15+</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Paid Ad Bookings M1</span><span style="color:#22c55e;font-weight:600;">10+</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Total Bookings M3</span><span style="color:#22c55e;font-weight:600;">60+</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Repeat Client Rate</span><span style="color:#22c55e;font-weight:600;">60%+</span></div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.76rem;"><span style="color:#9177a8;">Ad ROAS M3</span><span style="color:#22c55e;font-weight:600;">4x+</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="kpi-row" style="gap:0.8rem;">
+                    <div style="font-size:1rem;">📊</div>
+                    <div style="font-size:0.82rem;color:#c9b8d8;"><strong style="color:#e8a0c8;">Monthly Reporting:</strong> Full KPI dashboard every month — Instagram, Google, paid ad performance, booking pipeline, ROI calculation, and next-month optimisation plan. Weekly Monday check-ins for ad performance.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: INVESTMENT -->
+    <div class="slide slide-12" data-slide="12">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:460px;height:460px;top:-110px;right:-90px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.13;"></div>
+            <div class="blob" style="width:300px;height:300px;bottom:-80px;left:-60px;background:radial-gradient(circle,#d4a855,transparent);opacity:0.10;"></div>
+        </div>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal">Investment</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;margin-bottom:1.2rem;" class="reveal">What's Included <span class="gradient-text">& Investment</span></h2>
+            <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:1.3rem;">
+                <div>
+                    <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.7rem;" class="reveal">What You Get (Full Service)</div>
+                    <div style="display:flex;flex-direction:column;gap:0.45rem;" class="reveal">
+                        <div class="kpi-row" style="gap:0.6rem;"><div style="color:#e8a0c8;font-size:0.9rem;">✦</div><div style="font-size:0.82rem;color:#c9b8d8;">Complete Instagram content strategy + execution (20 posts/month)</div></div>
+                        <div class="kpi-row" style="gap:0.6rem;"><div style="color:#e8a0c8;font-size:0.9rem;">✦</div><div style="font-size:0.82rem;color:#c9b8d8;">Google Business Profile full optimisation & weekly updates</div></div>
+                        <div class="kpi-row" style="gap:0.6rem;"><div style="color:#e8a0c8;font-size:0.9rem;">✦</div><div style="font-size:0.82rem;color:#c9b8d8;">Google Ads + Meta Ads campaign setup, management & optimisation</div></div>
+                        <div class="kpi-row" style="gap:0.6rem;"><div style="color:#e8a0c8;font-size:0.9rem;">✦</div><div style="font-size:0.82rem;color:#c9b8d8;">WhatsApp Business setup + automated response system</div></div>
+                        <div class="kpi-row" style="gap:0.6rem;"><div style="color:#e8a0c8;font-size:0.9rem;">✦</div><div style="font-size:0.82rem;color:#c9b8d8;">Loyalty + Referral program design & launch</div></div>
+                        <div class="kpi-row" style="gap:0.6rem;"><div style="color:#e8a0c8;font-size:0.9rem;">✦</div><div style="font-size:0.82rem;color:#c9b8d8;">TikTok launch + content repurposing (Month 2)</div></div>
+                        <div class="kpi-row" style="gap:0.6rem;"><div style="color:#e8a0c8;font-size:0.9rem;">✦</div><div style="font-size:0.82rem;color:#c9b8d8;">Monthly KPI report + strategy call</div></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:0.82rem;font-weight:700;color:#9177a8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.7rem;" class="reveal">Next Steps</div>
+                    <div style="display:flex;flex-direction:column;gap:0.7rem;" class="reveal">
+                        <div class="glass-card" style="padding:0.9rem 1rem;border-color:rgba(232,160,200,0.2);">
+                            <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.3rem;">
+                                <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#c87ab8,#e8a0c8);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:900;color:white;flex-shrink:0;">1</div>
+                                <span style="font-weight:700;font-size:0.88rem;color:#e8a0c8;">Approve Strategy</span>
+                            </div>
+                            <div style="font-size:0.76rem;color:#9177a8;">Review and align on goals, timeline, and approach</div>
+                        </div>
+                        <div class="glass-card" style="padding:0.9rem 1rem;">
+                            <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.3rem;">
+                                <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#c87ab8,#e8a0c8);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:900;color:white;flex-shrink:0;">2</div>
+                                <span style="font-weight:700;font-size:0.88rem;color:#e8a0c8;">Onboarding Call</span>
+                            </div>
+                            <div style="font-size:0.76rem;color:#9177a8;">Account access, content shoot planning, brand guidelines</div>
+                        </div>
+                        <div class="glass-card" style="padding:0.9rem 1rem;">
+                            <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.3rem;">
+                                <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#d4a855,#f0c0d8);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:900;color:white;flex-shrink:0;">3</div>
+                                <span style="font-weight:700;font-size:0.88rem;color:#d4a855;">Launch Week 1</span>
+                            </div>
+                            <div style="font-size:0.76rem;color:#9177a8;">Go live on all platforms simultaneously within 7 days</div>
+                        </div>
+                        <div class="kpi-row reveal" style="background:rgba(34,197,94,0.06);border-color:rgba(34,197,94,0.12);margin-top:0.4rem;">
+                            <div style="font-size:1rem;">💡</div>
+                            <div style="font-size:0.78rem;color:#c9b8d8;"><strong style="color:#22c55e;">Flexible Start:</strong> Strategy can begin with a phased approach — foundation first, then scale as confidence builds.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: PRICING PLANS -->
+    <div class="slide slide-13" data-slide="13">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:440px;height:440px;top:-100px;right:-80px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.13;"></div>
+            <div class="blob" style="width:300px;height:300px;bottom:-70px;left:-60px;background:radial-gradient(circle,#d4a855,transparent);opacity:0.09;"></div>
+        </div>
+        <div class="content">
+            <div class="phase-badge mb-4 reveal" style="display:inline-block;">Pricing Plans</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.2vw,2.4rem);font-weight:700;margin-bottom:1.2rem;" class="reveal">Choose Your <span class="gradient-text">Growth Plan</span></h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+                <!-- STANDARD -->
+                <div class="glass-card reveal" style="padding:1.5rem 1.6rem;border-color:rgba(200,122,184,0.22);position:relative;">
+                    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#9177a8;margin-bottom:0.35rem;">Standard Plan</div>
+                    <div style="display:flex;align-items:baseline;gap:0.3rem;margin-bottom:0.15rem;">
+                        <span style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:#e8a0c8;" class="stat-glow">10,000</span>
+                        <span style="font-size:0.9rem;color:#9177a8;font-weight:500;">AED / month</span>
+                    </div>
+                    <p style="font-size:0.77rem;color:#9177a8;margin-bottom:0.85rem;line-height:1.5;">Higher content production, advanced ad scaling, better targeting & stronger growth strategy.</p>
+                    <div style="display:flex;flex-direction:column;gap:0.38rem;">
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#e8a0c8;">✦</span>Everything in the Medium package</div>
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#e8a0c8;">✦</span>Higher content production volume</div>
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#e8a0c8;">✦</span>Advanced ad scaling & optimisation</div>
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#e8a0c8;">✦</span>Better audience targeting & retargeting</div>
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#e8a0c8;">✦</span>Stronger long-term growth strategy</div>
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#e8a0c8;">✦</span>Monthly performance report + strategy call</div>
+                    </div>
+                    <div style="margin-top:0.9rem;padding:0.5rem 1rem;background:rgba(232,160,200,0.08);border-radius:8px;font-size:0.72rem;color:#e8a0c8;font-weight:600;text-align:center;">Best for growing salons ready to scale</div>
+                </div>
+                <!-- PREMIUM -->
+                <div class="glass-card reveal" style="padding:1.5rem 1.6rem;border-color:rgba(212,168,85,0.30);background:rgba(212,168,85,0.04);position:relative;">
+                    <div style="position:absolute;top:-11px;right:18px;background:linear-gradient(135deg,#b8860b,#d4a855);border-radius:20px;padding:3px 12px;font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#0d0a0f;">⭐ Recommended</div>
+                    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#9177a8;margin-bottom:0.35rem;">Premium Plan</div>
+                    <div style="display:flex;align-items:baseline;gap:0.3rem;margin-bottom:0.15rem;">
+                        <span style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:#d4a855;" class="gold-glow">12,000</span>
+                        <span style="font-size:0.9rem;color:#9177a8;font-weight:500;">AED / month</span>
+                    </div>
+                    <p style="font-size:0.77rem;color:#9177a8;margin-bottom:0.85rem;line-height:1.5;">Full-scale growth — aggressive ads, premium branding, influencer collaboration & maximum lead generation.</p>
+                    <div style="display:flex;flex-direction:column;gap:0.38rem;">
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#d4a855;">✦</span>Everything in Standard plan</div>
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#d4a855;">✦</span>Aggressive ad campaigns — max lead generation</div>
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#d4a855;">✦</span>Premium branding strategy & identity refinement</div>
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#d4a855;">✦</span>Influencer collaboration guidance & outreach</div>
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#d4a855;">✦</span>Priority 24/7 support & weekly strategy review</div>
+                        <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.78rem;color:#c9b8d8;"><span style="color:#d4a855;">✦</span>Full competitor analysis & market positioning</div>
+                    </div>
+                    <div style="margin-top:0.9rem;padding:0.5rem 1rem;background:rgba(212,168,85,0.12);border-radius:8px;font-size:0.72rem;color:#d4a855;font-weight:600;text-align:center;">For salons serious about market dominance</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: CONTENT BOOK INTRO -->
+    <div class="slide slide-14" data-slide="14">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:420px;height:420px;top:-100px;right:-80px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.12;"></div>
+            <div class="blob" style="width:280px;height:280px;bottom:-70px;left:-50px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.09;"></div>
+        </div>
+        <canvas class="particle-canvas-ambient" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="content" style="text-align:center;">
+            <div style="font-size:3rem;margin-bottom:0.6rem;animation:float 3s ease-in-out infinite;" class="reveal">📓</div>
+            <div class="phase-badge mb-3 reveal" style="display:inline-block;">Month 1 Content Book</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:0.7rem;" class="gradient-text reveal">Your First 30 Days</h2>
+            <p style="font-size:0.95rem;color:#c9b8d8;max-width:540px;margin:0 auto 1.2rem;line-height:1.7;" class="reveal">A fully planned content schedule — every post, reel, and story mapped out for Week 1 through Week 4. Ready to execute from Day 1.</p>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:680px;margin:0 auto;" class="reveal">
+                <div class="glass-card" style="text-align:center;padding:0.9rem 0.5rem;">
+                    <div style="font-size:1.8rem;font-weight:900;color:#e8a0c8;" class="stat-glow">20</div>
+                    <div style="font-size:0.7rem;color:#9177a8;margin-top:2px;">Feed Posts</div>
+                </div>
+                <div class="glass-card" style="text-align:center;padding:0.9rem 0.5rem;">
+                    <div style="font-size:1.8rem;font-weight:900;color:#e8a0c8;" class="stat-glow">16</div>
+                    <div style="font-size:0.7rem;color:#9177a8;margin-top:2px;">Reels</div>
+                </div>
+                <div class="glass-card" style="text-align:center;padding:0.9rem 0.5rem;">
+                    <div style="font-size:1.8rem;font-weight:900;color:#e8a0c8;" class="stat-glow">28</div>
+                    <div style="font-size:0.7rem;color:#9177a8;margin-top:2px;">Stories/Day</div>
+                </div>
+                <div class="glass-card" style="text-align:center;padding:0.9rem 0.5rem;">
+                    <div style="font-size:1.8rem;font-weight:900;color:#d4a855;" class="gold-glow">4</div>
+                    <div style="font-size:0.7rem;color:#9177a8;margin-top:2px;">Promos</div>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.7rem;max-width:680px;margin:1rem auto 0;" class="reveal">
+                <div style="padding:0.6rem;background:rgba(232,160,200,0.06);border-radius:8px;font-size:0.72rem;color:#c9b8d8;"><span style="color:#e8a0c8;font-weight:700;">Week 1</span><br/>Brand Intro</div>
+                <div style="padding:0.6rem;background:rgba(200,122,184,0.06);border-radius:8px;font-size:0.72rem;color:#c9b8d8;"><span style="color:#c87ab8;font-weight:700;">Week 2</span><br/>Social Proof</div>
+                <div style="padding:0.6rem;background:rgba(212,168,85,0.06);border-radius:8px;font-size:0.72rem;color:#c9b8d8;"><span style="color:#d4a855;font-weight:700;">Week 3</span><br/>Engagement</div>
+                <div style="padding:0.6rem;background:rgba(34,197,94,0.06);border-radius:8px;font-size:0.72rem;color:#c9b8d8;"><span style="color:#22c55e;font-weight:700;">Week 4</span><br/>Review Push</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15: WEEK 1 CONTENT -->
+    <div class="slide slide-15" data-slide="15">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:320px;height:320px;top:-70px;right:-50px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.09;"></div>
+            <div class="blob" style="width:220px;height:220px;bottom:-50px;left:-40px;background:radial-gradient(circle,#d4a855,transparent);opacity:0.06;"></div>
+        </div>
+        <div class="content">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem;">
+                <div>
+                    <div class="phase-badge reveal" style="display:inline-block;margin-bottom:0.4rem;">Content Book</div>
+                    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:700;" class="reveal"><span class="gradient-text">Week 1</span> — Brand Introduction (Days 1–7)</h2>
+                </div>
+                <div style="text-align:right;font-size:0.72rem;color:#9177a8;" class="reveal">6 posts · 3 reels · daily stories</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Mon</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#e8a0c8;">🎬 Reel: Salon Tour</div><div style="font-size:0.69rem;color:#9177a8;">"Step inside Nail Atelier — where art meets luxury. Book your first visit 💅 #NailAtelierJumeirah"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Tue</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#e8a0c8;">👩‍🎨 Post: Meet the Team</div><div style="font-size:0.69rem;color:#9177a8;">"The hands behind the art — our expert technicians with international training."</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Feed</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Wed</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#e8a0c8;">✨ Reel: Best-Seller Service</div><div style="font-size:0.69rem;color:#9177a8;">"Our #1 most-booked service — Gel Extensions transformation in 60 seconds 🔥"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Thu</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#e8a0c8;">📋 Carousel: Our Services</div><div style="font-size:0.69rem;color:#9177a8;">"From nails to facials to massages — your full beauty destination in Jumeirah."</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Feed</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Fri</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#e8a0c8;">💅 Reel: Before & After</div><div style="font-size:0.69rem;color:#9177a8;">"The glow-up is real ✨ Book your transformation this weekend — link in bio!"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;background:rgba(212,168,85,0.06);border-color:rgba(212,168,85,0.15);">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Sat</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#d4a855;">🏷️ Promo: Weekend Special</div><div style="font-size:0.69rem;color:#9177a8;">"This weekend only — 15% off your first visit! DM 'HELLO' to book. Offer ends Sunday 🌸"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#d4a855;border-color:rgba(212,168,85,0.25);">Promo</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Sun</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#e8a0c8;">🌟 Story: Poll — Fave Design</div><div style="font-size:0.69rem;color:#9177a8;">Interactive story poll: "What nail style are you loving right now?" — builds early engagement.</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Story</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16: WEEK 2 CONTENT -->
+    <div class="slide slide-16" data-slide="16">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:320px;height:320px;top:-70px;left:-50px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.09;"></div>
+            <div class="blob" style="width:220px;height:220px;bottom:-50px;right:-40px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem;">
+                <div>
+                    <div class="phase-badge reveal" style="display:inline-block;margin-bottom:0.4rem;">Content Book</div>
+                    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:700;" class="reveal"><span style="color:#c87ab8;">Week 2</span> — Social Proof & Education (Days 8–14)</h2>
+                </div>
+                <div style="text-align:right;font-size:0.72rem;color:#9177a8;" class="reveal">6 posts · 3 reels · daily stories</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Mon</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#c87ab8;">⭐ Post: Client Testimonial</div><div style="font-size:0.69rem;color:#9177a8;">"'I've tried so many salons — Nail Atelier is on another level' — [Client Name] 🌟"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Feed</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Tue</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#c87ab8;">📚 Reel: Nail Care Tips</div><div style="font-size:0.69rem;color:#9177a8;">"3 things your nails are telling you 👀 Save this! #NailCare #NailTips"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Wed</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#c87ab8;">🎨 Post: Trending Design</div><div style="font-size:0.69rem;color:#9177a8;">"Obsessed with this spring nail art trend 🌸 Which colour would you choose? 1 or 2?"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Feed</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Thu</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#c87ab8;">✨ Reel: Russian Manicure</div><div style="font-size:0.69rem;color:#9177a8;">"Have you tried a Russian Dry Manicure? Here's why everyone's switching 👇"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Fri</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#c87ab8;">💎 Carousel: Packages</div><div style="font-size:0.69rem;color:#9177a8;">"Get MORE for less 💅 Our packages start from AED 200. Swipe to find yours →"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Feed</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;background:rgba(212,168,85,0.06);border-color:rgba(212,168,85,0.15);">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Sat</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#d4a855;">🎁 Promo: Midweek Treat</div><div style="font-size:0.69rem;color:#9177a8;">"Beat the weekend rush! Book Mon–Wed & get a complimentary nail art design 💅"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#d4a855;border-color:rgba(212,168,85,0.25);">Promo</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Sun</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#c87ab8;">📊 Story: Quiz — Nail Type</div><div style="font-size:0.69rem;color:#9177a8;">"What nail type are you? Gel / Acrylic / Natural — interactive story quiz to drive DMs."</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;">Story</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 17: WEEK 3 CONTENT -->
+    <div class="slide slide-17" data-slide="17">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:320px;height:320px;top:-70px;right:-50px;background:radial-gradient(circle,#d4a855,transparent);opacity:0.09;"></div>
+            <div class="blob" style="width:220px;height:220px;bottom:-50px;left:-40px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.06;"></div>
+        </div>
+        <div class="content">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem;">
+                <div>
+                    <div class="phase-badge reveal" style="display:inline-block;margin-bottom:0.4rem;">Content Book</div>
+                    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:700;" class="reveal"><span style="color:#d4a855;">Week 3</span> — Engagement & Community (Days 15–21)</h2>
+                </div>
+                <div style="text-align:right;font-size:0.72rem;color:#9177a8;" class="reveal">6 posts · 3 reels · daily stories</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Mon</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#d4a855;">✨ Reel: Transformation</div><div style="font-size:0.69rem;color:#9177a8;">"She came in with damaged nails, she left with a whole new vibe 😍 Watch till the end!"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#d4a855;border-color:rgba(212,168,85,0.2);">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Tue</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#d4a855;">🗳️ Post: This or That</div><div style="font-size:0.69rem;color:#9177a8;">"This or That? 💅 Comment below — Gel Nails or Acrylic Extensions? Tell us your fave!"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#d4a855;border-color:rgba(212,168,85,0.2);">Feed</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Wed</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#d4a855;">🎨 Reel: Nail Art Process</div><div style="font-size:0.69rem;color:#9177a8;">"Custom nail art from sketch to stunning 🖌️ Every detail handcrafted by our artists."</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#d4a855;border-color:rgba(212,168,85,0.2);">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Thu</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#d4a855;">💕 Post: Client Spotlight</div><div style="font-size:0.69rem;color:#9177a8;">"Meet [Client] — our loyal client of 2 years 💖 Tag a friend who deserves a pamper day!"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#d4a855;border-color:rgba(212,168,85,0.2);">Feed</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Fri</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#d4a855;">🎵 Reel: ASMR Nails</div><div style="font-size:0.69rem;color:#9177a8;">"The most satisfying nail filing ASMR you'll watch today 😌 #NailASMR #JumeirahNails"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#d4a855;border-color:rgba(212,168,85,0.2);">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;background:rgba(212,168,85,0.06);border-color:rgba(212,168,85,0.15);">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Sat</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#d4a855;">🎁 Promo: Referral Launch</div><div style="font-size:0.69rem;color:#9177a8;">"Refer a friend → BOTH of you get AED 50 credit 💕 Start sharing & saving today!"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#d4a855;border-color:rgba(212,168,85,0.25);">Promo</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Sun</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#d4a855;">📸 Story: Behind the Scenes</div><div style="font-size:0.69rem;color:#9177a8;">"A day in the life at Nail Atelier — team prep, client arrivals, and the magic happening."</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#d4a855;border-color:rgba(212,168,85,0.2);">Story</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 18: WEEK 4 CONTENT -->
+    <div class="slide slide-18" data-slide="18">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:320px;height:320px;top:-70px;right:-50px;background:radial-gradient(circle,#22c55e,transparent);opacity:0.08;"></div>
+            <div class="blob" style="width:220px;height:220px;bottom:-50px;left:-40px;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.06;"></div>
+        </div>
+        <div class="content">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem;">
+                <div>
+                    <div class="phase-badge reveal" style="display:inline-block;margin-bottom:0.4rem;">Content Book</div>
+                    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:700;" class="reveal"><span style="color:#22c55e;">Week 4</span> — Review Push & Month Close (Days 22–30)</h2>
+                </div>
+                <div style="text-align:right;font-size:0.72rem;color:#9177a8;" class="reveal">6 posts · 3 reels · daily stories</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Mon</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#22c55e;">💅 Reel: Top Picks April</div><div style="font-size:0.69rem;color:#9177a8;">"The nail designs our clients are loving this month 🌸 Which is your fave? Save for inspo!"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#22c55e;border-color:rgba(34,197,94,0.2);">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Tue</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#22c55e;">⭐ Post: Google Review Push</div><div style="font-size:0.69rem;color:#9177a8;">"Loved your visit? Drop us a Google review — it means the world to our team! 🙏 Link in bio"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#22c55e;border-color:rgba(34,197,94,0.2);">Feed</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Wed</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#22c55e;">💍 Reel: Bridal Special</div><div style="font-size:0.69rem;color:#9177a8;">"Bridal season is here 👰 We do full bridal nail packages — DM to enquire now!"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#22c55e;border-color:rgba(34,197,94,0.2);">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Thu</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#22c55e;">🧐 Post: Myth-Busting</div><div style="font-size:0.69rem;color:#9177a8;">"'Gel nails damage your nails' — MYTH! Here's the truth 👇 Save to share with your friends!"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#22c55e;border-color:rgba(34,197,94,0.2);">Feed</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Fri</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#22c55e;">💃 Reel: Weekend Ready</div><div style="font-size:0.69rem;color:#9177a8;">"Weekend plans? 💅 Don't forget the most important accessory — your nails! Book now 🔥"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#22c55e;border-color:rgba(34,197,94,0.2);">Reel</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;background:rgba(212,168,85,0.06);border-color:rgba(212,168,85,0.15);">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Sat</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#d4a855;">🏆 Promo: Month-End Special</div><div style="font-size:0.69rem;color:#9177a8;">"Last chance this month! Book any service + get a FREE nail strengthening treatment 💎"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#d4a855;border-color:rgba(212,168,85,0.25);">Promo</span>
+                </div>
+                <div class="kpi-row reveal" style="gap:0.6rem;padding:0.5rem 0.8rem;">
+                    <div style="min-width:52px;font-size:0.67rem;font-weight:700;color:#9177a8;text-transform:uppercase;">Sun</div>
+                    <div style="flex:1;"><div style="font-size:0.78rem;font-weight:600;color:#22c55e;">📊 Story: Month 1 Recap</div><div style="font-size:0.69rem;color:#9177a8;">"Thank you for an amazing first month! Here's what we achieved together — swipe to see 🙌"</div></div>
+                    <span class="package-tag" style="font-size:0.6rem;color:#22c55e;border-color:rgba(34,197,94,0.2);">Story</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 19: CLOSING -->
+    <div class="slide slide-19" data-slide="19">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:500px;height:500px;top:-120px;right:-100px;background:radial-gradient(circle,#c87ab8,transparent);opacity:0.15;"></div>
+            <div class="blob" style="width:350px;height:350px;bottom:-80px;left:-70px;background:radial-gradient(circle,#d4a855,transparent);opacity:0.12;"></div>
+            <div class="blob" style="width:200px;height:200px;top:40%;left:10%;background:radial-gradient(circle,#e8a0c8,transparent);opacity:0.10;"></div>
+        </div>
+        <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="content" style="text-align:center;">
+            <div style="font-size:3.5rem;margin-bottom:0.8rem;animation:float 3s ease-in-out infinite;" class="reveal">✨</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.5rem);font-weight:900;line-height:1.2;margin-bottom:0.8rem;" class="reveal">
+                <span class="gradient-text">Let's Build Jumeirah's</span><br>Most Loved Nail Salon
+            </h2>
+            <p style="font-size:0.95rem;color:#c9b8d8;max-width:560px;margin:0 auto 1.4rem;line-height:1.7;" class="reveal">The path is clear — build the foundation, optimise based on data, and achieve market dominance in Jumeirah within 6 months. Your salon has the location, quality, and service to be #1.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:580px;margin:0 auto;" class="reveal">
+                <div class="glass-card" style="text-align:center;padding:1rem 0.8rem;">
+                    <div style="font-size:1.6rem;font-weight:900;color:#e8a0c8;" class="stat-glow">10,000+</div>
+                    <div style="font-size:0.7rem;color:#9177a8;margin-top:3px;">IG Followers</div>
+                </div>
+                <div class="glass-card" style="text-align:center;padding:1rem 0.8rem;">
+                    <div style="font-size:1.6rem;font-weight:900;color:#d4a855;" class="gold-glow">4.8★</div>
+                    <div style="font-size:0.7rem;color:#9177a8;margin-top:3px;">Google Rating</div>
+                </div>
+                <div class="glass-card" style="text-align:center;padding:1rem 0.8rem;">
+                    <div style="font-size:1.6rem;font-weight:900;color:#22c55e;">4x ROI</div>
+                    <div style="font-size:0.7rem;color:#9177a8;margin-top:3px;">Ad Return M3</div>
+                </div>
+            </div>
+            <p style="font-size:0.72rem;color:#9177a8;margin-top:1.2rem;letter-spacing:0.1em;text-transform:uppercase;" class="reveal">Ready to begin? Let's discuss your investment &amp; start date.</p>
+        </div>
+    </div>
+
+
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-controls">
+    <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+    <div class="slide-dots" id="dots"></div>
+    <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+    <span class="slide-counter" id="counter">1 / 19</span>
+</div>
+
+<script>
+    let current = 1;
+    const total = document.querySelectorAll('.slide').length;
+    const dotsContainer = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    for (let i = 1; i <= total; i++) { const dot = document.createElement('div'); dot.className = 'dot' + (i === 1 ? ' active' : ''); dot.onclick = () => goToSlide(i); dotsContainer.appendChild(dot); }
+
+    function goToSlide(n) {
+        const prev = document.querySelector('.slide.active');
+        const next = document.querySelector(`.slide[data-slide="${n}"]`);
+        if (prev) prev.classList.remove('active');
+        if (next) { next.classList.add('active'); animateSlide(next); }
+        current = n; updateNav();
+    }
+    function changeSlide(dir) { let next = current + dir; if (next < 1) next = total; if (next > total) next = 1; goToSlide(next); }
+    function updateNav() { document.querySelectorAll('.dot').forEach((d, i) => { d.classList.toggle('active', i + 1 === current); }); counter.textContent = current + ' / ' + total; }
+    document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); } });
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+    document.addEventListener('touchend', (e) => { const diff = touchStartX - e.changedTouches[0].clientX; if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1); });
+
+    function animateSlide(slide) {
+        slide.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transition = 'none'; el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+            el.offsetHeight;
+            const delay = i * 0.07;
+            el.style.transition = `opacity 0.35s ease ${delay}s, transform 0.35s ease ${delay}s`;
+            el.style.opacity = '1'; el.style.transform = 'translateY(0px)';
+        });
+        animateSlideEffects(slide);
+    }
+
+    function animateSlideEffects(slide) {
+        slide.querySelectorAll('.bar-fill:not(.fill-init)').forEach((bar, i) => {
+            bar.classList.add('fill-init');
+            bar.style.width = '0%'; bar.style.transition = `width 0.7s ease ${i * 0.1}s`; bar.offsetHeight; bar.style.width = bar.dataset.width + '%';
+        });
+        slide.querySelectorAll('[data-count]:not(.counted)').forEach(el => {
+            el.classList.add('counted');
+            const target = parseInt(el.dataset.count), suffix = el.dataset.suffix || '', prefix = el.dataset.prefix || '';
+            let cur = 0; const step = target / 40;
+            const timer = setInterval(() => { cur += step; if (cur >= target) { cur = target; clearInterval(timer); } el.textContent = prefix + Math.round(cur).toLocaleString() + suffix; }, 30);
+        });
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        const spotlight = document.querySelector('.mouse-spotlight');
+        if (spotlight) spotlight.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(232,160,200,0.05), transparent 40%)`;
+    });
+
+    (function() {
+        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+        const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+        document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+        (function tick() {
+            const ox = (mouseX - cx) / cx, oy = (mouseY - cy) / cy;
+            document.querySelectorAll('.deco-shape').forEach(shape => {
+                const speed = parseFloat(shape.dataset.speed) || 0.03;
+                shape.style.transform = `translate(${ox * speed * 100}px, ${oy * speed * 100}px)`;
+            });
+            requestAnimationFrame(tick);
+        })();
+    })();
+
+    window.initParticles = function(canvas, options) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+        const interactive = options.interactive !== false;
+        const count = options.count || (interactive ? 55 : 18);
+        let mx = -1000, my = -1000;
+        const particles = Array.from({ length: count }, () => ({
+            x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+            size: Math.random() * 2.5 + 0.8, alpha: Math.random() * 0.3 + 0.1
+        }));
+        if (interactive) { canvas.addEventListener('mousemove', (e) => { const rect = canvas.getBoundingClientRect(); mx = e.clientX - rect.left; my = e.clientY - rect.top; }); canvas.addEventListener('mouseleave', () => { mx = -1000; my = -1000; }); }
+        (function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                if (interactive) { const dx = p.x - mx, dy = p.y - my, dist = Math.sqrt(dx*dx+dy*dy); if (dist < 120) { const force = (120-dist)/120*2; p.vx += (dx/dist)*force*0.1; p.vy += (dy/dist)*force*0.1; } }
+                p.vx *= 0.98; p.vy *= 0.98; p.x += p.vx; p.y += p.vy;
+                if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(232,160,200,${p.alpha})`; ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        })();
+    };
+    document.querySelectorAll('.particle-canvas').forEach(c => window.initParticles(c, { interactive: true, count: 55 }));
+    document.querySelectorAll('.particle-canvas-ambient').forEach(c => window.initParticles(c, { interactive: false, count: 18 }));
+
+    try { animateSlide(document.querySelector('.slide.active')); } catch(e) {}
+</script>
+</body>
